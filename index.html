@@ -36,10 +36,10 @@ a{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;letter-spacing:-.03
 #ov.open{visibility:visible;opacity:1}#ovl{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}#ovl a{display:flex;justify-content:space-between;font:600 1.3rem var(--sans);text-decoration:none;padding:1.1rem 1.4rem;border-top:1px solid var(--line)}#ovl a:first-child{border-top:0}#ovl a small{color:var(--acc);font:600 1rem var(--sans)}#ovl a:active{background:var(--sel)}
 #x{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));right:var(--p);background:var(--sel);color:var(--head);border:0;padding:.7rem 1.2rem;border-radius:99px;font:600 .95rem var(--sans);cursor:pointer}
 canvas{pointer-events:none}.menu #tabp{display:none!important}
-.ph[data-ph=hero]{background-position:center 68%}.ph[data-ph=agenda]{background-position:center 42%}.ph[data-ph=voz]{background-position:center 22%}.ph[data-ph=vol]{background-position:center 58%}.ph[data-ph=nos]{background-position:center 28%}.nos .ph{aspect-ratio:4/5;border-radius:var(--rad);max-width:26rem;margin-top:2rem}
+.ph[data-ph=hero]{--pos:center 68%}.ph[data-ph=agenda]{--pos:center 42%}.ph[data-ph=voz]{--pos:center 22%}.ph[data-ph=vol]{--pos:center 58%}.ph[data-ph=nos]{--pos:center 28%}.nos .ph{aspect-ratio:4/5;border-radius:var(--rad);max-width:26rem;margin-top:2rem}
 @media(max-width:1000px){body{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}}
 /* fotos opcionales */
-.ph{position:relative;color:#fff;overflow:hidden;background:var(--g) center/cover no-repeat}.ph.has::before{content:"";position:absolute;inset:0;background:rgba(6,12,9,.5)}.ph>*{position:relative}
+.ph{position:relative;color:#fff;overflow:hidden;background:var(--g) center/cover no-repeat}.ph>*{position:relative}.ph>.phi,.ph>.shade{position:absolute;inset:0;width:100%;height:100%}.phi{object-fit:cover;object-position:var(--pos,center)}.shade{background:rgba(6,12,9,.5)}
 /* hero */
 #inicio{padding:0}.banner{min-height:min(88svh,820px);display:flex;align-items:flex-end;background:var(--bg)}.banner .txt{padding:clamp(6rem,13vw,9rem) var(--p) clamp(2.5rem,6vw,4.5rem);max-width:min(66rem,100%)}
 .banner.has h1,.banner.has .lab{color:#fff}.banner h1{font-size:clamp(2.7rem,8.4vw,7.2rem)}.hl{position:relative}.banner p{margin-top:3.4rem;max-width:34ch;font-size:1.15em;color:var(--mut)}.banner.has p{color:#fff}.banner .bs{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
@@ -131,7 +131,7 @@ const EVENTS=[
 {n:"Noche de Talentos",s:"2027-08-06",e:"2027-08-06",c:"cult",t:"6 de agosto"},
 {n:"Intercurso",s:"2027-09-20",e:"2027-09-21",c:null,t:"20 y 21 de septiembre"}];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],el=(t,a={},k=[])=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x==="text"?e.textContent=v:e.setAttribute(x,v);k.forEach(c=>e.append(c));return e},pad=n=>String(n).padStart(2,"0");
-$$("[data-ph]").forEach(e=>{const u=PHOTOS[e.dataset.ph];if(u){e.style.backgroundImage='url("'+encodeURI(u)+'")';e.classList.add("has")}});
+$$("[data-ph]").forEach(e=>{const u=PHOTOS[e.dataset.ph];if(u){e.classList.add("has");e.prepend(el("i",{class:"shade","aria-hidden":"true"}));e.prepend(el("img",{class:"phi",src:u,alt:"",decoding:"async"}))}});
 // tema: oscuro por defecto
 const root=document.documentElement;let lens=null,LG=null;
 function setTh(t,remount){root.dataset.theme=t;$("#th").textContent=t==="dark"?"Claro":"Oscuro";$("#th").setAttribute("aria-label","Cambiar a modo "+(t==="dark"?"claro":"oscuro"));try{localStorage.setItem("cesca-th",t)}catch(_){}
@@ -178,9 +178,9 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 // liquidGL (naughtyduk/liquidGL v3): un lente sobre el hero, captura solo del hero. Sin aberración cromática.
 async function mount(){try{
 if(!LG){LG=window.liquidGL;for(const u of ["https://cdn.jsdelivr.net/npm/liquid-gl@3.0.0/+esm","https://cdn.jsdelivr.net/npm/liquid-gl@2.0.1/+esm"]){if(typeof LG==="function")break;try{const m=await import(u);LG=m.default||m.liquidGL||window.liquidGL}catch(_){}}}
-if(typeof LG!=="function")throw new Error("liquidGL no disponible");
+if(typeof LG!=="function")throw new Error("liquidGL no disponible");await Promise.all($$(".phi").map(i=>i.decode().catch(()=>{})));
 const small=matchMedia("(max-width:900px),(pointer:coarse)").matches;
-lens=LG({target:".liquidGL",snapshot:"body",resolution:small?.7:1.2,refraction:.06,bevelDepth:.16,bevelWidth:.25,aberration:0,frost:0,shadow:!small,specular:false,reveal:"fade",tint:"rgba(9,41,30,.3)",on:{init:()=>{$$("canvas").forEach(c=>{if(!c.closest("dialog"))c.style.pointerEvents="none"});ready()}}})}
+lens=LG({target:".liquidGL",snapshot:"body",resolution:small?.7:1.2,refraction:.075,bevelDepth:.2,bevelWidth:.2,aberration:0,frost:0,shadow:!small,specular:false,reveal:"fade",tint:"rgba(9,41,30,.2)",on:{init:()=>{$$("canvas").forEach(c=>{if(!c.closest("dialog"))c.style.pointerEvents="none"});ready()}}})}
 catch(err){console.warn("liquidGL no cargó, uso respaldo CSS",err);root.classList.add("no-gl");ready()}}
 addEventListener("load",()=>{setTimeout(mount,1000);setTimeout(ready,4000)});
 </script>
