@@ -48,7 +48,7 @@ html[data-theme=dark] .banner{background:#000}.vol .ph{order:-1}
 #inicio{padding:0}.banner{min-height:min(88svh,820px);display:flex;align-items:flex-end;background:var(--bg)}.banner .txt{padding:clamp(6rem,13vw,9rem) var(--p) clamp(2.5rem,6vw,4.5rem);max-width:min(66rem,100%)}
 .banner.has h1,.banner.has .lab{color:#fff}.banner h1{font-size:clamp(2.7rem,8.4vw,7.2rem)}.hl{position:relative}.banner p{margin-top:3.4rem;max-width:34ch;font-size:1.15em;color:var(--mut)}.banner.has p{color:#fff}.banner .bs{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
 .liquidGL{z-index:90;position:relative;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}.liquidGL>*{position:relative;z-index:3}.no-gl .liquidGL{background:rgba(9,41,30,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 20px -8px rgba(0,0,0,.5)}
-#cta{display:block;padding:.95rem 1.5rem;font:600 1rem var(--sans);text-decoration:none;white-space:nowrap;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#cta{white-space:nowrap}
 @media(max-width:700px){.banner{min-height:0}.banner .txt{padding-top:7rem}}
 .promos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:.8rem var(--p) 0}.promo{min-height:clamp(18rem,30vw,26rem);border-radius:var(--rad);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.4rem,3vw,2.2rem);gap:1rem}.promo.r{background-color:var(--r2)}
 .promo h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.7rem)}.promo p{max-width:34ch;opacity:.92}.promo .btn{align-self:flex-start;background:rgba(255,255,255,.22)}@media(max-width:800px){.promos{grid-template-columns:1fr}}
@@ -85,6 +85,10 @@ html[data-theme=light] .pill>nav,html[data-theme=light] .pill>a{background:rgba(
 @media(max-width:700px){footer{text-align:center}}
 .evd{display:grid;grid-template-columns:1fr 1fr;column-gap:1.4rem;align-items:start}.evd>*{grid-column:1}.evd>.close{grid-column:1/-1;grid-row:1;justify-self:end}.evd>.ph{grid-column:2;grid-row:2/span 6;aspect-ratio:4/5;border-radius:20px}dialog:has(.evd){max-width:min(820px,94vw)}
 @media(max-width:700px){.evd{display:block}.evd>.ph{margin-top:1rem;aspect-ratio:16/10}}
+.btn.n{background:var(--sel);color:var(--head);box-shadow:inset 0 0 0 1px var(--line)}
+#voluntariado{background:var(--bg2)}#voz{background:var(--bg)}
+#actividades .tools{flex-direction:column;align-items:center;gap:1rem;margin:2.6rem 0 2.4rem;padding:0 0 1.6rem;border-bottom:1px solid var(--line)}#actividades .seg{justify-content:center}#list.evs{gap:1.2rem}
+#menup #ovl{background:rgba(9,41,30,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -96,7 +100,7 @@ html[data-theme=light] .pill>nav,html[data-theme=light] .pill>a{background:rgba(
 <section id="inicio" aria-label="Inicio"><div class="banner ph" data-ph="hero"><div class="txt"><div class="lab">SCS / CESCA · Centro de Estudiantes Santa Caterina da Siena</div>
 <div class="hl"><h1>Un gran camino por recorrer y una historia por continuar</h1></div>
 <p>Un espacio para escucharnos, encontrarnos y construir juntos el colegio que queremos.</p>
-<div class="bs"><div class="pill ctap"><span class="liquidGL lens" aria-hidden="true"></span><a id="cta" href="#nosotros">Conocé nuestro centro</a></div><a class="btn g" href="#actividades">Ver actividades <i>→</i></a><a class="btn r" href="#voz">Tu voz importa <i>→</i></a></div></div></div>
+<div class="bs"><a class="btn g" id="cta" href="#nosotros">Conocé nuestro centro <i>→</i></a><a class="btn n" href="#actividades">Ver actividades <i>→</i></a><a class="btn r" href="#voz">Tu voz importa <i>→</i></a></div></div></div>
 <div class="promos"><div class="promo ph" data-ph="agenda"><h2 id="pa">Lo que viene</h2><p id="pt">Agenda de actividades del CESCA 2027.</p><a class="btn" href="#actividades">Ver la agenda <i>→</i></a></div>
 <div class="promo r ph" data-ph="voz"><h2>Porque representar también significa escuchar</h2><p>Conocer tus ideas, escuchar tus inquietudes y abrir espacios donde cada estudiante tenga la oportunidad de aportar.</p><a class="btn" href="#voz">Dejá tu voz <i>→</i></a></div></div></section>
 
